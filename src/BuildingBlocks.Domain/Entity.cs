@@ -5,13 +5,13 @@ namespace BuildingBlocks.Domain;
 /// An entity is an object that has a distinct identity that runs through time and different states.
 /// </summary>
 /// <typeparam name="TId"></typeparam>
-public abstract class EntityBase<TId>
+public abstract class Entity<TId>
 {
     public TId Id { get; protected set; } = default!;
 
     public override bool Equals(object? obj)
     {
-        if (obj is not EntityBase<TId> other) return false;
+        if (obj is not Entity<TId> other) return false;
 
         if (ReferenceEquals(this, other)) return true;
 
