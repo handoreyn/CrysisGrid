@@ -6,7 +6,7 @@ namespace BuildingBlocks.Domain;
 /// value objects. It is responsible for maintaining the integrity of the aggregate and enforcing business.
 /// </summary>
 /// <typeparam name="TId"></typeparam>
-public abstract class AggregateRoot<TId> : Entity<TId>, IHasDomainEvents
+public abstract class AggregateRoot<TId> : Entity<TId>, IHasDomainEvents where TId : StronglyTypedId
 {
     private readonly List<IDomainEvent> _domainEvents = [];
     /// <summary>
