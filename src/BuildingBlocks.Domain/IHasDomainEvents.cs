@@ -10,7 +10,7 @@ public interface IHasDomainEvents
     /// <summary>
     /// Gets the collection of domain events associated with the entity.
     /// </summary>
-    IReadOnlyCollection<DomainEvent> DomainEvents { get; }
+    IReadOnlyCollection<IDomainEvent> DomainEvents { get; }
     /// <summary>
     /// Clears the collection of domain events.
     /// This is typically called after the events have been dispatched
