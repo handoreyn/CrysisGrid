@@ -6,9 +6,13 @@ using BuildingBlocks.Domain;
 
 namespace BuildingBlocks.Application.Behaviors;
 
-public sealed class ExceptionMappingBehavior<TRequest, TResponse> : IPipelineBehavior<TRequest, TResponse>
+public sealed class ExceptionMappingBehavior<TRequest, TResponse>
+    : IPipelineBehavior<TRequest, TResponse>,
+    IOrderedPipelineBehavior
     where TRequest : IRequest<TResponse>
 {
+    public int Order => 0;
+
     public async Task<TResponse> Handle(TRequest request, RequestHandlerDelegate<TResponse> next, CancellationToken cancellationToken)
     {
         try
@@ -19,11 +23,11 @@ public sealed class ExceptionMappingBehavior<TRequest, TResponse> : IPipelineBeh
         {
             return CreateFailureResponse(CommonErrors.DomainViolation(ex.Message));
         }
-        catch(ValidationException ex)
+        catch (ValidationException ex)
         {
             return CreateFailureResponse(CommonErrors.Validation(ex.Message));
         }
-         catch (UnauthorizedAccessException ex)
+        catch (UnauthorizedAccessException ex)
         {
             return CreateFailureResponse(CommonErrors.Unauthorized(ex.Message));
         }

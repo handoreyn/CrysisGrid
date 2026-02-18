@@ -28,6 +28,7 @@ public sealed class RequestDispatcher(IServiceProvider sp) : IRequestDispatcher
         var behaviors = sp
             .GetServices(plan.BehaviorServiceType)
             .Cast<object>()
+            .OrderBy(b => (b as IOrderedPipelineBehavior)?.Order ?? 0)
             .ToArray();
 
         // handler delegate: () => handler.Handle((TRequest)request, ct)
