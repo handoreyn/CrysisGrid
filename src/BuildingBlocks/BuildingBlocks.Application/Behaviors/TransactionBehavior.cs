@@ -1,5 +1,6 @@
 using BuildingBlocks.Application.Abstractions.Persistence;
 using BuildingBlocks.Application.CQRS;
+using BuildingBlocks.Application.Results;
 
 namespace BuildingBlocks.Application.Behaviors;
 
@@ -22,6 +23,9 @@ public sealed class TransactionBehavior<TCommand, TResponse>
         CancellationToken cancellationToken)
     {
         var response = await next();
+        
+        if(response is Result r && r.IsFailure) return response;
+
         await _unitOfWork.SaveChangesAsync(cancellationToken);
         return response;
     }
