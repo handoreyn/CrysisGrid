@@ -1,6 +1,8 @@
+using BuildingBlocks.Domain.Primitives;
+
 namespace BuildingBlocks.Application.Abstractions.MultiTenancy;
 
 public interface ITenantProvider
 {
-    Guid TenantId { get; }
+    TenantId TenantId { get; }
 }
