@@ -5,9 +5,14 @@ namespace BuildingBlocks.Application.Abstractions.Messaging;
 public interface IOutboxMessage
 {
     Guid Id { get; }
-    DateTime OccurredOn { get; }
-    string EventType { get; }
-    string Payload { get; }
+
     TenantId TenantId { get; }
+
+    DateTime OccurredOnUtc { get; }
+
+    string Type { get; }
+
+    string Payload { get; }
+
     int Version { get; }
 }
