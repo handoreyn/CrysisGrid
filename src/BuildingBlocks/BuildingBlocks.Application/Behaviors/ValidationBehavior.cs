@@ -31,7 +31,7 @@ public sealed class ValidationBehavior<TRequest, TResponse>
         foreach (var validator in validators)
         {
             var result = await validator.ValidateAsync(request, cancellationToken);
-            if (!result.Isvalid) failures.AddRange(result.Errors);
+            if (!result.IsValid) failures.AddRange(result.Errors);
         }
 
         if (failures.Count == 0) return await next();
