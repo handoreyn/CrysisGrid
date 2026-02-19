@@ -12,8 +12,12 @@ namespace BuildingBlocks.Application.Abstractions.Messaging;
 public interface IIntegrationEvent
 {
     Guid Id { get; }
-    DateTime OccurredOn { get; }
-    string EventType { get; }
+
     TenantId TenantId { get; }
+
+    DateTime OccurredOnUtc { get; }
+
+    string Type { get; }
+
     int Version { get; }
 }
