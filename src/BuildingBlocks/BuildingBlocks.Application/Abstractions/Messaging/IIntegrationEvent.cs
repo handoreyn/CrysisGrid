@@ -15,4 +15,5 @@ public interface IIntegrationEvent
     DateTime OccurredOn { get; }
     string EventType { get; }
     TenantId TenantId { get; }
+    int Version { get; }
 }

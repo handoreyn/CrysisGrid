@@ -5,7 +5,7 @@ public sealed class ValidationResult
     private readonly List<ValidationFailure> _errors = [];
 
     public IReadOnlyCollection<ValidationFailure> Errors => _errors;
-    public bool Isvalid => _errors.Count == 0;
+    public bool IsValid => _errors.Count == 0;
 
     public static ValidationResult Success() => new();
     public static ValidationResult Failure(IEnumerable<ValidationFailure> errors)
