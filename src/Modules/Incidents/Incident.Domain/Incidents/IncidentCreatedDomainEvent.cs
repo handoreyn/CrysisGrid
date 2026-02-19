@@ -1,7 +1,7 @@
 using BuildingBlocks.Domain;
 using BuildingBlocks.Domain.Primitives;
 
-namespace Incedents.Domain;
+namespace Incident.Domain.Incidents;
 
 public sealed record IncidentCreatedDomainEvent(
     TenantId TenantId,
