@@ -14,8 +14,8 @@ public interface IDomainEvent
     /// </summary>
     Guid Id { get; }
     /// <summary>
-    /// Gets the date and time when the domain event occurred. This timestamp can be used to determine
+    /// Gets the date and time (in UTC) when the domain event occurred. This timestamp can be used to determine
     /// the order of events and to track the history of events within the system.
     /// </summary>
-    DateTime OccurredOn { get; }
+    DateTime OccurredOnUtc { get; }
 }

@@ -12,7 +12,7 @@ public abstract class AggregateRoot<TId> : Entity<TId>, IHasDomainEvents where T
     /// <summary>
     /// Gets the collection of domain events that have occurred within the aggregate root.
     /// </summary>
-    public IReadOnlyCollection<IDomainEvent> DomainEvents => _domainEvents.AsReadOnly();
+    public IReadOnlyCollection<IDomainEvent> DomainEvents => _domainEvents;
 
     /// <summary>
     /// Clears all domain events from the aggregate root.
@@ -23,6 +23,10 @@ public abstract class AggregateRoot<TId> : Entity<TId>, IHasDomainEvents where T
     /// Adds a domain event to the aggregate root's collection of events.
     /// </summary>
     /// <param name="domainEvent"></param>
-    protected void AddDomainEvent(IDomainEvent domainEvent) => _domainEvents.Add(domainEvent);
+    protected void Raise(IDomainEvent domainEvent)
+    {
+        ArgumentNullException.ThrowIfNull(domainEvent, nameof(domainEvent));
+        _domainEvents.Add(domainEvent);
+    }
 
 }
