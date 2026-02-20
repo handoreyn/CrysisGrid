@@ -6,17 +6,18 @@ using Incident.Domain.Incidents;
 
 namespace Incident.Application.Mapping;
 
-public sealed class IncidentIntegrationMapper : IIntegrationEventMapper
+/// <summary>
+/// Maps <see cref="IncidentCreatedDomainEvent" /> instances to integration events for external consumers.
+/// </summary>
+public sealed class IncidentIntegrationMapper : IIntegrationEventMapper<IncidentCreatedDomainEvent>
 {
-    public IEnumerable<IIntegrationEvent> Map(IDomainEvent domainEvent)
+    /// <summary>
+    /// Converts an incident-created domain event into the corresponding integration event payload.
+    /// </summary>
+    /// <param name="domainEvent">The source domain event.</param>
+    /// <returns>A sequence containing the mapped integration event.</returns>
+    public IEnumerable<IIntegrationEvent> Map(IncidentCreatedDomainEvent domainEvent)
     {
-        return domainEvent switch
-        {
-            IncidentCreatedDomainEvent e =>
-            [
-                new IncidentCreatedIntegrationEventV1(e.TenantId, e.IncidentId, e.Title)
-            ],
-            _ => []
-        };
+        yield return new IncidentCreatedIntegrationEventV1(domainEvent.TenantId, domainEvent.IncidentId, domainEvent.Title);
     }
 }
