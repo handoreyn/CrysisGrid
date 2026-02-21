@@ -1,4 +1,6 @@
 namespace BuildingBlocks.Infrastructure.Outbox;
 
-public sealed record OutboxStoreOptions(
-    string TableName);
+public sealed class OutboxStoreOptions
+{
+    public string TableName { get; set; } = default!;
+}

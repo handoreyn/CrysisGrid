@@ -1,7 +1,9 @@
 namespace BuildingBlocks.Infrastructure.Outbox;
 
-public sealed record OutboxWorkerOptions(
-    int BatchSize = 50,
-    int PollIntervalMs = 1000,
-    int MaxRetryCount = 10,
-    int LeaseSeconds = 30);
+public sealed class OutboxWorkerOptions
+{
+    public int BatchSize { get; set; } = 50;
+    public int PollIntervalMs { get; set; } = 1000;
+    public int MaxRetryCount { get; set; } = 10;
+    public int LeaseSeconds { get; set; } = 30;
+}
