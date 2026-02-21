@@ -11,5 +11,5 @@ public sealed record IncidentCreatedDomainEvent(
 {
     public Guid Id { get; init; } = Guid.NewGuid();
 
-    public DateTime OccurredOn { get; init; } = DateTime.UtcNow;
+    public DateTime OccurredOnUtc => DateTime.UtcNow;
 }
