@@ -7,7 +7,7 @@ public interface IOutboxMessageEntity : IOutboxMessage
     int RetryCount { get; }
     DateTime? NextRetryAtUtc { get; }
     string? LastError { get; }
-    DateTime? LocketUntilUtc { get; }
+    DateTime? LockedUntilUtc { get; }
     string? LockedBy { get; }
 
     void MarkProcessed(DateTime utcNow);

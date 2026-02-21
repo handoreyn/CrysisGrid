@@ -3,7 +3,7 @@ using BuildingBlocks.Domain.Primitives;
 
 namespace Incident.Infrastructure.Persistence.Outbox;
 
-public sealed class IncidentOutboxMessage : IOutboxMessage
+public sealed class IncidentOutboxMessage : IOutboxMessageEntity
 {
     public Guid Id { get; private set; }
 
@@ -23,8 +23,17 @@ public sealed class IncidentOutboxMessage : IOutboxMessage
     public DateTime? DeadLetterOnUtc { get; private set; }
     public string? LastError { get; private set; }
 
+    public DateTime? ProccessedOnUtc { get; private set; }
+
+    public DateTime? LockedUntilUtc { get; private set; }
+
+    public string? LockedBy { get; private set; }
+
     public static IncidentOutboxMessage Create(IIntegrationEvent integrationEvent, string payload)
     {
+        ArgumentNullException.ThrowIfNull(integrationEvent);
+        ArgumentNullException.ThrowIfNull(payload);
+
         return new IncidentOutboxMessage
         {
             Id = integrationEvent.Id,
@@ -32,7 +41,44 @@ public sealed class IncidentOutboxMessage : IOutboxMessage
             OccurredOnUtc = integrationEvent.OccurredOnUtc,
             Type = integrationEvent.Type,
             Version = integrationEvent.Version,
-            Payload = payload
+            Payload = payload,
+
+            RetryCount = 0,
+            NextRetryAtUtc = null,
+            ProcessedOnUtc = null,
+            DeadLetterOnUtc = null,
+            LastError = null,
+            LockedUntilUtc = null,
+            LockedBy = null
         };
+    }
+
+    public void MarkFailed(DateTime utcNow, int maxRetry, string error)
+    {
+        RetryCount++;
+        LastError = error;
+
+        if (RetryCount >= maxRetry)
+        {
+            DeadLetterOnUtc = utcNow;
+            NextRetryAtUtc = null;
+            return;
+        }
+
+        var delaySeconds = Math.Min(300, (int)Math.Pow(2, RetryCount));
+        NextRetryAtUtc = utcNow.AddSeconds(delaySeconds);
+    }
+
+    public void MarkProcessed(DateTime utcNow)
+    {
+        ProccessedOnUtc = utcNow;
+        LastError = null;
+        NextRetryAtUtc = null;
+    }
+
+    public void ReleaseLock()
+    {
+        LockedUntilUtc = null;
+        LockedBy = null;
     }
 }
