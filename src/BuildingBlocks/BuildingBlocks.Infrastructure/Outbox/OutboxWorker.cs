@@ -1,4 +1,5 @@
 using BuildingBlocks.Application.Abstractions.Messaging;
+using BuildingBlocks.Domain.Primitives;
 
 using Microsoft.Extensions.Hosting;
 using Microsoft.Extensions.Logging;
@@ -10,6 +11,7 @@ public interface IMessageBus
 {
     Task PublishAsync(
         Guid messsageId,
+        TenantId tenantId,
         string type,
         int version,
         string payload,
@@ -73,7 +75,7 @@ public sealed class OutboxWorker<TOutbox> : BackgroundService where TOutbox : cl
         {
             try
             {
-                await _bus.PublishAsync(msg.Id, msg.Type, msg.Version, msg.Payload, cancellationToken);
+                await _bus.PublishAsync(msg.Id, msg.TenantId, msg.Type, msg.Version, msg.Payload, cancellationToken);
                 msg.MarkProcessed(DateTime.UtcNow);
             }
             catch (Exception ex)
