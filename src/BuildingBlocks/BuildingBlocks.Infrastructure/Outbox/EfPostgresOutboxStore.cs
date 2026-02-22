@@ -32,7 +32,7 @@ public sealed class EfPostgresOutboxStore<TDbContext, TOutbox>
         // TableName modülden geliyor.
         var sql = $@"
             WITH cte AS (
-                SELECT id
+                SELECT tenant_id, id
                 FROM {_opt.TableName}
                 WHERE processed_on_utc IS NULL
                     AND dead_lettered_on_utc IS NULL
@@ -46,7 +46,8 @@ public sealed class EfPostgresOutboxStore<TDbContext, TOutbox>
             SET locked_until_utc = @leaseUntilUtc,
             locked_by = @lockedBy
             FROM cte
-            WHERE o.id = cte.id
+            WHERE o.tenant_id = cte.tenant_id
+              AND o.id = cte.id
             RETURNING o.*;
         ";
 

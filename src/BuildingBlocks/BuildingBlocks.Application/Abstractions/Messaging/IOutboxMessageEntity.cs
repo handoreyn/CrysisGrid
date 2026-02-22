@@ -3,7 +3,7 @@ namespace BuildingBlocks.Application.Abstractions.Messaging;
 public interface IOutboxMessageEntity : IOutboxMessage
 {
     DateTime? ProccessedOnUtc { get; }
-    DateTime? DeadLetterOnUtc { get; }
+    DateTime? DeadLetteredOnUtc { get; }
     int RetryCount { get; }
     DateTime? NextRetryAtUtc { get; }
     string? LastError { get; }

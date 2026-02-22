@@ -20,7 +20,7 @@ public sealed class IncidentOutboxMessage : IOutboxMessageEntity
     public int RetryCount { get; private set; }
     public DateTime? NextRetryAtUtc { get; private set; }
     public DateTime? ProcessedOnUtc { get; private set; }
-    public DateTime? DeadLetterOnUtc { get; private set; }
+    public DateTime? DeadLetteredOnUtc { get; private set; }
     public string? LastError { get; private set; }
 
     public DateTime? ProccessedOnUtc { get; private set; }
@@ -46,7 +46,7 @@ public sealed class IncidentOutboxMessage : IOutboxMessageEntity
             RetryCount = 0,
             NextRetryAtUtc = null,
             ProcessedOnUtc = null,
-            DeadLetterOnUtc = null,
+            DeadLetteredOnUtc = null,
             LastError = null,
             LockedUntilUtc = null,
             LockedBy = null
@@ -60,7 +60,7 @@ public sealed class IncidentOutboxMessage : IOutboxMessageEntity
 
         if (RetryCount >= maxRetry)
         {
-            DeadLetterOnUtc = utcNow;
+            DeadLetteredOnUtc = utcNow;
             NextRetryAtUtc = null;
             return;
         }
