@@ -40,6 +40,7 @@ public sealed class KafkaMessageBus : IMessageBus
             version,
             payload,
             attempt: 0,
+            extraHeaders: null,
             cancellationToken);
 
     public Task PublishDlqAsync(
@@ -49,6 +50,7 @@ public sealed class KafkaMessageBus : IMessageBus
         int version,
         string payload,
         int attempt,
+        IReadOnlyDictionary<string, string> dlqHeaders,
         CancellationToken cancellationToken)
             => PublishAsyncInternal(
                 _kafkaOptions.DlqTopic,
@@ -58,6 +60,7 @@ public sealed class KafkaMessageBus : IMessageBus
                 version,
                 payload,
                 attempt,
+                dlqHeaders,
                 cancellationToken);
 
     public Task PublishRetryAsync(
@@ -76,6 +79,7 @@ public sealed class KafkaMessageBus : IMessageBus
                 version,
                 payload,
                 attempt,
+                extraHeaders: null,
                 cancellationToken);
 
     private async Task PublishAsyncInternal(
@@ -86,6 +90,7 @@ public sealed class KafkaMessageBus : IMessageBus
         int version,
         string payload,
         int attempt,
+        IReadOnlyDictionary<string, string>? extraHeaders,
         CancellationToken cancellationToken)
     {
         var key = tenantId is not null ? tenantId.Value.ToString() : messageId.ToString();
